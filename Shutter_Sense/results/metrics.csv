@@ -1,0 +1,14 @@
+model,split,SRCC,LCC,Accuracy@5
+A: classic checks + ridge,val,0.2521,0.2459,0.718
+A: classic checks + ridge,test,0.2107,0.2172,0.723
+B: CLIP prompts (no training),val,0.2402,0.2207,
+B: CLIP prompts (no training),test,0.2148,0.2154,
+C: CLIP + trained head (EMD),val,0.6964,0.6979,0.798
+C: CLIP + trained head (EMD),test,0.6209,0.6421,0.802
+D: CLIP + linear probe (ridge),val,0.6953,0.7,0.804
+D: CLIP + linear probe (ridge),test,0.6319,0.6552,0.802
+E: CLIP + head (average-score loss),val,0.6959,0.6991,0.8
+E: CLIP + head (average-score loss),test,0.6213,0.6457,0.803
+F: ResNet-50 + trained head (EMD),val,0.4894,0.5102,0.746
+F: ResNet-50 + trained head (EMD),test,0.4541,0.4767,0.749
+Reference: always say 'good',test,,,0.721

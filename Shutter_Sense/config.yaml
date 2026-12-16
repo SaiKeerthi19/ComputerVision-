@@ -1,0 +1,40 @@
+# ShutterSense settings – change paths here, not in the notebooks
+seed: 42
+
+paths:
+  data_dir: data                       # AVA images + cached features (not in git)
+  results_dir: results
+  my_photos_dir: ../Photos      # my Sony α7R V JPEGs (stay on my Mac)
+  my_labels: my_photos/labels.csv
+  pairs_dir: ~/Desktop/photos/Pairs    # park shoot: Photo 1 (one setting changed) + Photo 2 (normal)
+  pairs_labels: my_photos/pairs_labels.csv
+
+ava:
+  hf_dataset: trojblue/AVA-Huggingface
+  sample_size: 5000
+  min_votes: 50
+  split: {train: 3500, val: 500, test: 1000}
+
+classic:
+  long_side_px: 640                    # shrink to AVA size before measuring sharpness etc.
+
+clip:
+  model: openai/clip-vit-base-patch32
+  prompts: ["a beautiful, professional photo", "a bad, amateur photo"]
+
+head:
+  hidden: 256
+  dropout: 0.2
+  lr: 0.001
+  batch_size: 64
+  max_epochs: 30
+  patience: 5
+
+grouping:
+  cosine_threshold: 0.92               # tuned on my portrait shoot (complete linkage)
+  method: complete                     # 'single' chains different poses together on one backdrop
+
+coach:
+  wide_aperture_f: 2.8
+  low_iso: 400
+  high_iso: 1600
